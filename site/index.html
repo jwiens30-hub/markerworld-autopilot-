@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MakerWorld Autopilot – Dashboard</title>
+<meta name="description" content="Tägliche parametrische 3D-Druck-Entwürfe mit Vorschau, Downloads und Freigabe-Checkliste.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Autopilot">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>MakerWorld Autopilot</h1>
+        <p class="muted" id="updated">Lade Daten …</p>
+      </div>
+    </div>
+    <span class="badge" id="printer">–</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Kennzahlen">
+    <div class="stat"><span class="stat-value" id="s-total">–</span><span class="stat-label">Modelle im letzten Lauf</span></div>
+    <div class="stat"><span class="stat-value" id="s-stl">–</span><span class="stat-label">STL exportiert</span></div>
+    <div class="stat"><span class="stat-value" id="s-progress">–</span><span class="stat-label">Freigabe-Fortschritt</span>
+      <div class="bar"><div class="bar-fill" id="s-bar"></div></div></div>
+    <div class="stat"><span class="stat-value" id="s-published">–</span><span class="stat-label">Als veröffentlicht markiert</span></div>
+  </section>
+
+  <div class="notice">
+    <strong>Manuelle Qualitätsfreigabe erforderlich.</strong>
+    Die Entwürfe werden nicht automatisch veröffentlicht. Vor dem Upload in Bambu Studio slicen, die Vorschau prüfen und einen echten Testdruck machen.
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Modelle oder Tags durchsuchen …" aria-label="Modelle durchsuchen">
+    <select id="filter" aria-label="Status filtern">
+      <option value="">Alle Modelle</option>
+      <option value="stl">STL exportiert</option>
+      <option value="error">Export fehlgeschlagen</option>
+      <option value="open">Freigabe offen</option>
+      <option value="done">Veröffentlicht</option>
+    </select>
+  </div>
+
+  <section id="grid" class="grid" aria-live="polite">
+    <p class="empty">Lade Modellliste …</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Dieses Dashboard zeigt nur Daten, die der GitHub-Actions-Workflow erzeugt hat. Es fragt keine MakerWorld-Konten, Punkte oder Statistiken ab.
+  Der Checklisten-Fortschritt wird nur lokal in diesem Browser gespeichert.
+</footer>
+
+<dialog id="viewer" class="modal modal-wide">
+  <div class="modal-head">
+    <h2 id="viewer-title">3D-Vorschau</h2>
+    <button class="icon-btn" data-close aria-label="Schließen">✕</button>
+  </div>
+  <div class="viewer-stage" id="viewer-stage"><p class="muted center" id="viewer-msg">Lade Modell …</p></div>
+  <p class="muted small">Ziehen zum Drehen · Scrollen bzw. Pinch zum Zoomen · Maße in mm</p>
+  <p class="small" id="viewer-dims"></p>
+</dialog>
+
+<dialog id="desc" class="modal">
+  <div class="modal-head">
+    <h2 id="desc-title">Beschreibung</h2>
+    <button class="icon-btn" data-close aria-label="Schließen">✕</button>
+  </div>
+  <div id="desc-body" class="md"></div>
+  <div class="tags-box"><span class="muted small">Tags:</span> <span id="desc-tags"></span></div>
+  <div class="actions">
+    <button class="btn" id="copy-desc">Text kopieren</button>
+    <button class="btn btn-ghost" id="copy-tags">Tags kopieren</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

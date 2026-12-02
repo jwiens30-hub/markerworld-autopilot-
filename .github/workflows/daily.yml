@@ -27,7 +27,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openscad
 
-      - name: Generate five models and dashboard
+      - name: Generate models and dashboard
         env:
           MODEL_COUNT: "10"
         run: python3 src/generate.py

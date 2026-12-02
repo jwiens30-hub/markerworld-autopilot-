@@ -88,3 +88,21 @@ Der Workflow veröffentlicht nach jedem erfolgreichen Lauf das statische Dashboa
 GitHub Pages ist bei einem öffentlichen Repository öffentlich erreichbar. Die Modelle, Beschreibungen und Dashboard-Daten sind damit öffentlich. Keine privaten Zugangsdaten oder persönlichen Daten eintragen.
 
 Das Dashboard zeigt ausschließlich vom Generator erzeugte Daten. Es liest keine MakerWorld-Kontostatistiken und zeigt keine echten Punkte oder Gutscheine an.
+
+## Version 3 – Dashboard-Website
+Die Website liegt als statisches HTML/CSS/JS im Ordner `site/` und wird von `src/generate.py` bei jedem Lauf nach `output/` kopiert und über GitHub Pages veröffentlicht.
+
+Funktionen:
+- 3D-Vorschaubilder jedes Modells, direkt aus der STL gerendert
+- Interaktiver 3D-Viewer (drehen, zoomen) mit Abmessungen in mm
+- Beschreibung als Ansicht mit „Text kopieren“ / „Tags kopieren“ für das MakerWorld-Formular
+- Freigabe-Checkliste pro Modell (Slicen, Testdruck, Fotos, Text, veröffentlicht) – nur lokal im Browser gespeichert
+- Suche, Statusfilter, Dark Mode, für das Handy optimiert
+
+three.js (MIT-Lizenz) ist unter `site/vendor/three/` eingebunden, damit die Seite ohne externes CDN funktioniert.
+
+Lokal ansehen:
+```bash
+python3 src/generate.py
+cd output && python3 -m http.server 8000   # dann http://localhost:8000 öffnen
+```
